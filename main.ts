@@ -45,8 +45,10 @@ function maskEmails(s) {
     if (start < at) {
       let end = at + 1;
       let lastDot = -1;
-      while (end < n && isDomain(s.charCodeAt(end))) {
-        if (s.charCodeAt(end) === 46 && end >= at + 2 && end + 2 < n &&
+      while (end < n) {
+        const c = s.charCodeAt(end);
+        if (!isDomain(c)) break;
+        if (c === 46 && end >= at + 2 && end + 2 < n &&
             isLetter(s.charCodeAt(end + 1)) &&
             isLetter(s.charCodeAt(end + 2))) {
           lastDot = end;
